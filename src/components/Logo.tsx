@@ -1,12 +1,34 @@
 import Link from "next/link";
 
-export const Logo = ({ className = "" }: { className?: string }) => (
-  <Link href="/" className={`flex items-center gap-2 group ${className}`} aria-label="KALNET home">
-    <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-cta shadow-elegant">
-      <span className="font-display text-sm font-bold text-primary-foreground">K</span>
-    </span>
-    <span className="font-display text-lg font-bold tracking-tight text-foreground">
-      KALNET
-    </span>
-  </Link>
-);
+interface LogoProps {
+  className?: string;
+}
+
+export function Logo({ className = "" }: LogoProps) {
+  return (
+    <Link
+      href="/"
+      aria-label="KALNET"
+      className={`group flex items-center gap-3 ${className}`}
+    >
+      {/* Logo Icon */}
+      <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600 shadow-lg shadow-cyan-500/20 transition-all duration-300 group-hover:scale-105">
+
+        <div className="absolute inset-0 rounded-xl bg-white/10" />
+
+        <span className="relative text-base font-bold tracking-tight text-white">
+          K
+        </span>
+      </div>
+
+      {/* Brand Name */}
+      <div className="flex items-center">
+
+        <span className="text-[28px] font-semibold tracking-[-0.04em] text-slate-900 transition-colors duration-300 group-hover:text-cyan-600">
+          KALNET
+        </span>
+
+      </div>
+    </Link>
+  );
+}
